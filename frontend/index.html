@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Two-Tier K8s App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #1a1a2e; color: #eee; }
+        h1 { color: #00d4aa; }
+        #data { margin-top: 20px; padding: 20px; background: #16213e; border-radius: 8px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Two-Tier App on Kubernetes</h1>
+    <p>Frontend: Nginx | Backend: Flask</p>
+    <div id="data">Loading...</div>
+
+    <script>
+        fetch('/api/data')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('data').innerHTML =
+                    `<strong>${data.message}</strong><br><br>` +
+                    data.items.map(i => `<span>✅ ${i}</span>`).join('<br>');
+            })
+            .catch(() => {
+                document.getElementById('data').textContent = 'Backend not reachable';
+            });
+    </script>
+</body>
+</html>
